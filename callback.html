@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>TikTok Authorization Callback — AZUNA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 4rem auto; padding: 0 1.5rem; line-height: 1.7; color: #1a1a1a; }
+  h1 { font-size: 1.3rem; }
+  code { background: #f2f2f2; padding: 0.6rem; display: block; word-break: break-all; border-radius: 6px; margin: 0.5rem 0; }
+  button { padding: 0.5rem 1rem; cursor: pointer; }
+  .warn { color: #b00020; }
+</style>
+</head>
+<body>
+<h1>認可コードを取得しました</h1>
+<p>以下の <strong>code</strong> をコピーして、ターミナルに貼り付けてください。</p>
+<code id="code">-</code>
+<button onclick="copyCode()">コピー</button>
+<p id="copied" style="display:none; color: green;">コピーしました</p>
+<p class="warn" id="error" style="display:none;"></p>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('code');
+  const error = params.get('error');
+  if (code) {
+    document.getElementById('code').textContent = code;
+  } else {
+    document.getElementById('code').textContent = '(codeが見つかりません)';
+  }
+  if (error) {
+    document.getElementById('error').style.display = 'block';
+    document.getElementById('error').textContent = 'エラー: ' + error + ' — ' + (params.get('error_description') || '');
+  }
+  function copyCode() {
+    navigator.clipboard.writeText(document.getElementById('code').textContent).then(() => {
+      document.getElementById('copied').style.display = 'block';
+    });
+  }
+</script>
+</body>
+</html>
